@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Alert, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { Alert, Platform, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import AppButton from '../../components/AppButton';
 import PlantPhoto from '../../components/PlantPhoto';
 import { usePlants } from '../../context/PlantsContext';
@@ -26,24 +26,33 @@ export default function PlantScreen() {
 
   const thirsty = needsWater(plant);
 
-  const share = () => {
-    Share.share({
-      message: `Meet my plant ${plant.name} 🪴 It lives at "${plant.place}" and I water it every ${plant.everyDays} days.`,
-    });
+  const shareMessage = `Meet my plant ${plant.name} 🪴 It lives at "${plant.place}" and I water it every ${plant.everyDays} days.`;
+
+  const share = async () => {
+    try {
+      await Share.share({ message: shareMessage });
+    } catch {
+      // Some browsers have no share feature: show the text instead of failing.
+      if (Platform.OS === 'web') window.alert(shareMessage);
+    }
+  };
+
+  const doRemove = () => {
+    router.back(); // go back to the list first
+    removePlant(plant.id);
   };
 
   // Remove with a confirmation.
+  // Alert.alert with buttons does nothing on web, so the browser confirm box is used there.
   const confirmRemove = () => {
-    Alert.alert('Remove this plant?', `${plant.name} will be deleted from your diary.`, [
+    const question = `${plant.name} will be deleted from your diary.`;
+    if (Platform.OS === 'web') {
+      if (window.confirm(`Remove this plant?\n${question}`)) doRemove();
+      return;
+    }
+    Alert.alert('Remove this plant?', question, [
       { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Remove',
-        style: 'destructive',
-        onPress: () => {
-          router.back(); // go back to the list first
-          removePlant(plant.id);
-        },
-      },
+      { text: 'Remove', style: 'destructive', onPress: doRemove },
     ]);
   };
 
