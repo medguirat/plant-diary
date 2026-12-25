@@ -20,10 +20,18 @@ export function PlantsProvider({ children }: { children: ReactNode }) {
 
   // 1) At start: load the saved plants, then hide the loading message.
   useEffect(() => {
+    let mounted = true;
     loadPlants().then((saved) => {
-      setPlants(saved);
-      setLoading(false);
+      if (mounted) {
+        setPlants(saved);
+        setLoading(false);
+      }
+    }).catch(() => {
+      if (mounted) setLoading(false);
     });
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   // 2) Every time the list changes: save it. We wait for the end of loading,
@@ -34,9 +42,10 @@ export function PlantsProvider({ children }: { children: ReactNode }) {
 
   // Action 1: add. We build a NEW array with the spread operator (no push).
   const addPlant = (data: NewPlant) => {
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
     const plant: Plant = {
       ...data,
-      id: Date.now().toString(),
+      id,
       lastWatered: Date.now(),
       photoUri: keepPhoto(data.photoUri),
     };

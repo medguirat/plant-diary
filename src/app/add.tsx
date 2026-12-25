@@ -30,32 +30,40 @@ export default function AddPlantScreen() {
   // Take a photo with the camera. If the permission is refused we show a message
   // and the app keeps working (the photo is optional).
   const takePhoto = async () => {
-    const permission = await ImagePicker.requestCameraPermissionsAsync();
-    if (!permission.granted) {
-      setPhotoMessage('Camera permission refused. You can choose a photo from the gallery instead.');
-      return;
+    try {
+      const permission = await ImagePicker.requestCameraPermissionsAsync();
+      if (!permission.granted) {
+        setPhotoMessage('Camera permission refused. You can choose a photo from the gallery instead.');
+        return;
+      }
+      setPhotoMessage('');
+      const result = await ImagePicker.launchCameraAsync({
+        mediaTypes: ['images'],
+        allowsEditing: true,
+        aspect: [1, 1],
+        quality: 0.6,
+      });
+      if (!result.canceled) setPhotoUri(result.assets[0].uri);
+    } catch {
+      setPhotoMessage('The camera could not be opened. You can choose a photo from the gallery instead.');
     }
-    setPhotoMessage('');
-    const result = await ImagePicker.launchCameraAsync({
-      mediaTypes: ['images'],
-      allowsEditing: true,
-      aspect: [1, 1],
-      quality: 0.6,
-    });
-    if (!result.canceled) setPhotoUri(result.assets[0].uri);
   };
 
   // Gallery (offered in addition to the camera).
   const pickFromGallery = async () => {
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ['images'],
-      allowsEditing: true,
-      aspect: [1, 1],
-      quality: 0.6,
-    });
-    if (!result.canceled) {
-      setPhotoMessage('');
-      setPhotoUri(result.assets[0].uri);
+    try {
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ['images'],
+        allowsEditing: true,
+        aspect: [1, 1],
+        quality: 0.6,
+      });
+      if (!result.canceled) {
+        setPhotoMessage('');
+        setPhotoUri(result.assets[0].uri);
+      }
+    } catch {
+      setPhotoMessage('The gallery could not be opened. The plant can still be saved without a photo.');
     }
   };
 
