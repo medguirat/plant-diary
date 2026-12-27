@@ -15,13 +15,9 @@ Built with **Expo**, **React Native**, **TypeScript** and **Expo Router**.
 
 ## Screenshots
 
-<!--
-Add your screenshots to the docs/ folder, then remove this comment line and the closing line below:
-
 | My plants | Add a plant | Plant page |
 | --- | --- | --- |
-| ![My plants](docs/screen-home.png) | ![Add a plant](docs/screen-add.png) | ![Plant page](docs/screen-plant.png) |
--->
+| <img src="docs/screen-home.jpg" width="240"> | <img src="docs/screen-add.jpg" width="240"> | <img src="docs/screen-plant.jpg" width="240"> |
 
 ## Features
 
