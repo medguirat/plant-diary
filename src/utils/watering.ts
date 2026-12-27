@@ -21,6 +21,19 @@ export function lastWateredText(plant: Plant): string {
   return `${days} days ago`;
 }
 
+// When is the next watering? Shown on the plant page.
+// remaining > 0: the plant is fine. remaining <= 0: the plant is late.
+export function nextWateringText(plant: Plant): string {
+  const remaining = plant.lastWatered + plant.everyDays * DAY - Date.now();
+  if (remaining > 0) {
+    const days = Math.ceil(remaining / DAY);
+    return days === 1 ? 'In 1 day' : `In ${days} days`;
+  }
+  const late = Math.floor(-remaining / DAY);
+  if (late === 0) return 'Today';
+  return late === 1 ? '1 day late' : `${late} days late`;
+}
+
 // Plants that need water come first (bonus). We copy the array with [...plants]
 // because sort() changes the array it is called on, and state must never be mutated.
 export function sortByThirst(plants: Plant[]): Plant[] {
