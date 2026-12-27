@@ -11,7 +11,7 @@ Built with **Expo**, **React Native**, **TypeScript** and **Expo Router**.
 
 ## Demo video
 
-▶️ [Watch the demo video](https://www.kapwing.com/videos/6b31242161c2107c3509ab90)
+▶️ [Watch the demo video](https://drive.google.com/file/d/107vvEgWs9Y4ts3d3bulKPuZEsGVhMcuv/view?usp=sharing)
 
 ## Screenshots
 
