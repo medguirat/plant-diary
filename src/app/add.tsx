@@ -23,6 +23,7 @@ export default function AddPlantScreen() {
   const [name, setName] = useState('');
   const [place, setPlace] = useState('');
   const [everyDays, setEveryDays] = useState('7');
+  const [daysAgo, setDaysAgo] = useState('0'); // 0 = watered today
   const [photoUri, setPhotoUri] = useState('');
   const [error, setError] = useState('');
   const [photoMessage, setPhotoMessage] = useState('');
@@ -70,6 +71,7 @@ export default function AddPlantScreen() {
   // Validation: refuse an empty name, an empty place, or a bad number of days.
   const save = () => {
     const days = Number(everyDays);
+    const ago = Number(daysAgo);
     if (name.trim() === '') {
       setError('Please enter a name for the plant.');
       return;
@@ -82,8 +84,18 @@ export default function AddPlantScreen() {
       setError('Watering frequency must be a whole number of days, at least 1.');
       return;
     }
+    if (daysAgo.trim() === '' || !Number.isInteger(ago) || ago < 0) {
+      setError('Last watered must be a whole number of days ago (0 means today).');
+      return;
+    }
     setError('');
-    addPlant({ name: name.trim(), place: place.trim(), everyDays: days, photoUri });
+    addPlant({
+      name: name.trim(),
+      place: place.trim(),
+      everyDays: days,
+      lastWatered: Date.now() - ago * 24 * 60 * 60 * 1000,
+      photoUri,
+    });
     router.back(); // return to the list
   };
 
@@ -123,6 +135,16 @@ export default function AddPlantScreen() {
           onChangeText={setEveryDays}
           keyboardType="number-pad"
           placeholder="7"
+          placeholderTextColor={theme.muted}
+        />
+
+        <Text style={[styles.label, { color: theme.text }]}>Last watered (days ago, 0 = today)</Text>
+        <TextInput
+          style={inputStyle}
+          value={daysAgo}
+          onChangeText={setDaysAgo}
+          keyboardType="number-pad"
+          placeholder="0"
           placeholderTextColor={theme.muted}
         />
 

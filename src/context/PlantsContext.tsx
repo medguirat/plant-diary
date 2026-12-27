@@ -46,7 +46,7 @@ export function PlantsProvider({ children }: { children: ReactNode }) {
     const plant: Plant = {
       ...data,
       id,
-      lastWatered: Date.now(),
+      lastWatered: data.lastWatered ?? Date.now(),
       photoUri: keepPhoto(data.photoUri),
     };
     setPlants((current) => [plant, ...current]);

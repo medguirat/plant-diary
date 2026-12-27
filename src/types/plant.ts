@@ -8,5 +8,6 @@ export type Plant = {
   photoUri: string;
 };
 
-// What the "Add a plant" form gives us (id and lastWatered are created by the context).
-export type NewPlant = Omit<Plant, 'id' | 'lastWatered'>;
+// What the "Add a plant" form gives us. The id is created by the context.
+// lastWatered is optional: if the form does not give it, the plant is watered "now".
+export type NewPlant = Omit<Plant, 'id' | 'lastWatered'> & { lastWatered?: number };
